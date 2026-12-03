@@ -1,4 +1,4 @@
-# SingularityCE 4.1.5: A Beginner's Guide
+# SingularityCE 
 
 **A practical guide to Python, machine learning, LLMs, and HPC/Slurm clusters**
 
