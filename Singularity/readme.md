@@ -1,4 +1,4 @@
-# آموزش SingularityCE 4.1.5 از صفر
+# آموزش SingularityCE 4.1.5 
 
 **راهنمای عملی برای Python، یادگیری ماشین، LLM و کلاسترهای HPC/Slurm**
 
