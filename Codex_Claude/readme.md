@@ -4,10 +4,6 @@
 
 I recommend keeping only permanent, frequently applicable instructions in these files and moving detailed project information into separate Markdown files.&#x20;
 
-[image](https://www.google.com/s2/favicons?domain=https://code.claude.com\&sz=32)
-
-Claude Code Docs+2
-
 ## **Claude Code Desktop**
 
 | File                   | Content                                                   |
