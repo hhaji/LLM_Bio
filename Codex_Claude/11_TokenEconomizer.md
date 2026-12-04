@@ -1,4 +1,4 @@
-# **2. TokenEconomizer for Desktop Applications**
+# ** TokenEconomizer for Desktop Applications**
 
 [Official GitHub repository](https://github.com/microsoft/TokenEconomizer?utm_source=chatgpt.com)
 
