@@ -132,6 +132,32 @@ These rules apply to all projects and the dashboard.
 - Read additional documentation only when necessary.
 ```
 
+```
+# Workspace rules
+
+## Architecture
+- Maintain one Git repository at the workspace root.
+- Keep projects independent. Limit changes to the requested project and any shared files the task requires.
+- The shared dashboard reads completed results from projects/*/outputs/*/summary.json.
+- When changing the summary format, check docs/RUN_FORMAT.md and update both the writer and reader.
+
+## Environment
+- Use SingularityCE. Each project and the dashboard has its own image.
+- Run training, evaluation, tests, and dashboard code inside the corresponding image.
+- Install project and dashboard dependencies during image builds using container.def and requirements.txt. Keep them off the host.
+
+## Experiments
+- Use a new run ID for each experiment. Preserve earlier results.
+- Save the exact config, seed, code revision, model and dataset revisions or hashes, and image checksum with each run.
+- Compare base and fine-tuned models using the same benchmark examples and evaluation protocol.
+- After changing code or configuration, run a relevant test or smoke run before a full experiment.
+
+## Token efficiency
+- Read only the files and sections needed for the task. When working from the workspace root, check the target project's AGENTS.md.
+- Use targeted searches, summaries, small samples, and log tails. Keep full datasets, predictions, and logs on disk.
+- Report the run ID, relevant metrics or error excerpt, and artifact paths.
+```
+
 ## **Claude Code Desktop**
 
 `LLM_Bio/CLAUDE.md`
