@@ -82,6 +82,18 @@ LLM_Bio/
 | `requirements.txt` | Python dependencies installed inside the image      | When dependencies change   |
 | `configs/*.yaml`   | Experiment configurations                           | Per experiment             |
 
+| Item | Recommendation |
+|---|---|
+| Root `AGENTS.md` | Put rules shared by every project here: container use, dependency installation, logging, and the dashboard results format. |
+| Project `AGENTS.md` | Put the task-to-file reading guide and project-specific rules here. Repeating root instructions costs context and creates two places to maintain them. |
+| `CONTEXT.md` | Keep only the current state, blocker, latest relevant run ID, and next action. Replace stale entries at handoff. |
+| `EXPERIMENTS.md` | **Optional.** Add it when you have a backlog of hypotheses. Put the exact settings of an experiment in `configs/*.yaml`. |
+| `RESULTS.md` | **Optional.** Use `reports/RESULTS.md` for interpretations across runs. Have each run write its numeric results to `outputs/<run_id>/summary.json`. The dashboard and both agents can read that same file. |
+| `EVAL_PLAN.md` | Update it **before a protocol change**. Include the baseline, dataset revision and split, prompt, number of examples, metric, and checkpoint selection rule. Evaluate the original and fine-tuned model under the same conditions. |
+| `container.def` and `container.sif` | Commit the definition and dependency specifications. Ignore `*.sif` in Git and record the image SHA-256 for each run. For reproducible rebuilds, also pin the base image by digest and lock transitive dependencies. |
+| `docs/DATASET_CARD.md` | **What data did we use, and how did we prepare it?** Record the source, version, preprocessing, deduplication, split rules, and sample counts. |
+| `RESEARCH_LOG.md` | **What did we learn, and why did we change direction?** Record the decision or finding, supporting run IDs, and consequence. | 
+
 # **3. Root-level instructions**
 
 These rules apply to all projects and the dashboard.
